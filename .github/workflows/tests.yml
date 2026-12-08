@@ -21,8 +21,17 @@ jobs:
           coverage: pcov
           tools: composer:v2
 
+      - name: Vérifier la syntaxe PHP (Lint)
+        run: find src tests -name "*.php" -exec php -l {} +
+
       - name: Installer les dépendances
         run: composer install --no-interaction --prefer-dist
 
       - name: Lancer PHPUnit avec couverture de code sur src/
-        run: ./vendor/bin/phpunit --testdox --coverage-text
+        run: ./vendor/bin/phpunit --testdox --coverage-text --coverage-html coverage-report
+
+      - name: Publier le rapport HTML de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-couverture-html
+          path: coverage-report
